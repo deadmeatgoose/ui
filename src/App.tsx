@@ -7,10 +7,10 @@ import ChatModeration from '@/components/ChatModeration';
 import SettingsPanel from '@/components/SettingsPanel';
 
 function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [currentPage, setCurrentPage] = useState('dashboard');
 
   const renderContent = () => {
-    switch (activeTab) {
+    switch (currentPage) {
       case 'dashboard':
         return <Dashboard />;
       case 'clips':
@@ -28,7 +28,7 @@ function App() {
 
   return (
     <div className="flex h-screen macos-bg overflow-hidden">
-      <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
+      <Sidebar currentPage={currentPage} onPageChange={setCurrentPage} />
       <main className="flex-1 overflow-y-auto">
         <div className="max-w-7xl mx-auto p-8">
           {renderContent()}
